@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibin and Trivin Café</title>
+<meta name="description" content="Vibin and Trivin is a café that pairs traditional roasting with a modern room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@400;500&display=swap">
+<style>
+:root{--espresso:#2a1810;--deep:#1c0f09;--roast:#4a2c1c;--cream:#f3ead9;--sand:#e8dcc4;--gold:#b8924a;--ink:#2b2724;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--espresso);color:var(--ink);line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 5vw;color:var(--cream);transition:background .4s,padding .4s}
+nav.solid{background:rgba(28,15,9,.95);padding:.8rem 5vw}
+nav .logo{font-family:var(--serif);font-size:1.6rem;font-weight:700;text-decoration:none}
+nav ul{display:flex;gap:2rem;list-style:none;align-items:center}
+nav ul a{text-decoration:none;font-size:.95rem}
+nav ul a:hover{color:var(--gold)}
+nav .call{border:1px solid var(--gold);padding:.4rem 1rem;color:var(--gold)}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .6s}
+#hero{position:relative;z-index:0;height:100vh;min-height:620px;background:radial-gradient(ellipse at 70% 50%,#5a3622,var(--espresso) 70%);color:var(--cream);display:flex;align-items:center;padding:0 5vw}
+.hero-copy{position:relative;z-index:2;max-width:34rem}
+.hero-copy h1{font-size:clamp(3.2rem,9vw,7rem)}
+.hero-copy p{margin:1.4rem 0 2rem;max-width:26rem;color:#e0d2ba}
+.btn{display:inline-block;padding:.9rem 2rem;background:var(--gold);color:var(--espresso);text-decoration:none;font-weight:500;border-radius:2px;border:0;cursor:pointer;font:inherit;font-weight:500;transition:transform .3s,background .3s}
+.btn:hover{background:#d1a95c;transform:translateY(-3px)}
+.btn.ghost{background:none;border:1px solid var(--cream);color:var(--cream);margin-left:.8rem}
+section,footer{position:relative;z-index:3}
+section{padding:8rem 5vw}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font-size:clamp(2.6rem,5.5vw,4.6rem);margin-bottom:1.5rem}
+.art{position:relative;overflow:hidden;border-radius:2px;box-shadow:0 30px 60px rgba(0,0,0,.35);background:var(--roast)}
+.art img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;display:block;filter:sepia(.3) saturate(1.05) contrast(1.04)}
+.art::after{content:'';position:absolute;inset:0;background:rgba(74,44,28,.22);mix-blend-mode:multiply;pointer-events:none}
+.art .cap{z-index:2}
+.art .cap{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1.2rem 1rem;color:var(--cream);font-family:var(--serif);font-size:1.5rem;background:linear-gradient(transparent,rgba(28,15,9,.85))}
+/* story */
+#story{background:var(--cream)}
+#story .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:5rem;align-items:center}
+.badge-panel{position:relative;width:100%;max-width:520px;aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle,#5a3622,#1c0f09 78%);box-shadow:0 30px 60px rgba(42,24,16,.45)}
+#ring{position:absolute;inset:0;width:100%;height:100%}
+.cup{position:absolute;width:46%;left:27%;top:28%}
+.st{stroke-dasharray:60;animation:steam 3.2s ease-in-out infinite}
+@keyframes steam{0%{stroke-dashoffset:60;opacity:0}40%{opacity:.9}100%{stroke-dashoffset:-60;opacity:0}}
+.bean{position:absolute;width:28px;height:18px;border-radius:50%;background:#6a4029;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);animation:bob 5s ease-in-out infinite}
+.bean::after{content:'';position:absolute;left:12%;right:12%;top:48%;height:2px;background:#2a1408;border-radius:2px}
+.b1{left:4%;top:20%}.b2{right:2%;top:34%;animation-delay:1s}.b3{left:12%;bottom:12%;animation-delay:2s}.b4{right:14%;bottom:6%;animation-delay:.5s}.b5{left:44%;top:-1%;animation-delay:1.5s}
+@keyframes bob{50%{transform:translateY(-10px) rotate(25deg)}}
+#story p{max-width:32rem;margin-bottom:1.1rem;font-size:1.08rem}
+.facts{display:flex;gap:2.5rem;margin-top:2rem;font-family:var(--serif)}
+.facts b{display:block;font-size:2.8rem;color:var(--gold)}
+/* menu */
+#menu{background:var(--espresso);color:var(--cream)}
+#menu .cols{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:3rem}
+#menu h3{font-size:2rem;color:var(--gold);margin-bottom:1.5rem;border-bottom:1px solid rgba(184,146,74,.4);padding-bottom:.6rem}
+.item{margin-bottom:1.6rem}
+.item div{display:flex;align-items:baseline;gap:.6rem}
+.item strong{font-family:var(--serif);font-size:1.5rem;font-weight:500}
+.item i{flex:1;border-bottom:1px dotted rgba(243,234,217,.4)}
+.item em{font-style:normal;color:var(--gold);font-family:var(--serif);font-size:1.4rem}
+.item p{color:#cdbb9c;font-size:.95rem}
+/* craft */
+#craft{height:320vh;padding:0;background:var(--deep);z-index:0;color:var(--cream)}
+.pin{position:relative;z-index:2;height:100vh;display:flex;align-items:center;padding:0 5vw}
+.steps{position:relative;width:min(30rem,100%);height:16rem}
+.step{position:absolute;inset:0;opacity:0}
+.step h3{font-size:clamp(3.4rem,9vw,7rem);color:var(--gold)}
+.step p{margin-top:1rem;max-width:24rem;color:#d8c8ac}
+.bar{position:absolute;bottom:10vh;left:5vw;width:min(30rem,90vw);height:2px;background:rgba(243,234,217,.2)}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+/* gallery */
+#gallery{background:var(--cream);padding:6rem 0 0;overflow:hidden;height:100vh;min-height:640px}
+#gallery h2{padding:0 5vw;color:var(--espresso)}
+.track{display:flex;gap:1.5rem;padding:0 5vw;width:max-content}
+.track .art{width:min(80vw,520px);height:min(56vh,520px)}
+/* voices */
+#voices{background:var(--sand);text-align:center}
+blockquote{font-family:var(--serif);font-size:clamp(1.7rem,3.6vw,2.7rem);max-width:46rem;margin:0 auto;min-height:10rem;transition:opacity .4s;color:var(--espresso)}
+cite{display:block;margin-top:1rem;font:500 1rem var(--sans)}
+.dots{margin-top:1.5rem}
+.dots button{width:12px;height:12px;border-radius:50%;border:1px solid var(--roast);background:none;margin:0 .3rem;cursor:pointer}
+.dots button[aria-current=true]{background:var(--roast)}
+/* visit */
+#visit{background:var(--cream)}
+#visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;box-shadow:0 30px 60px rgba(42,24,16,.25)}
+.info{background:var(--espresso);color:var(--cream);padding:3.5rem}
+.info h2{color:var(--cream);font-size:clamp(2.4rem,4.5vw,3.6rem)}
+.row{margin:1.4rem 0}
+.row small{display:block;color:var(--gold);font-size:.85rem}
+.row a,.row span{font-family:var(--serif);font-size:1.6rem;text-decoration:none}
+.row a:hover{color:var(--gold)}
+.book{background:#fbf6ea;padding:3.5rem}
+.book h3{font-size:2.2rem;margin-bottom:1rem}
+form{display:grid;gap:1rem}
+label{font-size:.9rem;font-weight:500}
+input,select{width:100%;padding:.8rem;border:1px solid #bba98a;background:#fff;font:inherit;border-radius:2px}
+#ok{min-height:1.5rem}
+footer{background:var(--deep);color:var(--cream);padding:4rem 5vw;display:flex;flex-wrap:wrap;gap:2.5rem;justify-content:space-between}
+footer h3{font-size:2rem}
+footer a{display:block;margin:.3rem 0;text-decoration:none;color:#d8c8ac}
+footer a:hover{color:var(--gold)}
+footer input{color:var(--ink);margin-bottom:.6rem}
+#cur{position:fixed;width:14px;height:14px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:50;transform:translate(-50%,-50%);transition:width .2s,height .2s;display:none}
+@media(hover:hover) and (pointer:fine){#cur{display:block}}
+@media(max-width:850px){nav ul li:not(:last-child){display:none}section{padding:5rem 6vw}#story .wrap,#menu .cols,#visit .wrap{grid-template-columns:1fr;gap:2.5rem}.info,.book{padding:2rem}.hero-copy{margin-top:-20vh}.pin{align-items:flex-end;padding-bottom:22vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="cur" aria-hidden="true"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<nav id="nav">
+  <a class="logo" href="#hero">Vibin and Trivin</a>
+  <ul>
+    <li><a href="#story">Story</a></li><li><a href="#menu">Menu</a></li><li><a href="#craft">Craft</a></li>
+    <li><a href="#gallery">Interior</a></li><li><a href="#visit">Contact</a></li>
+    <li><a class="call" href="tel:+919876543210">Call us</a></li>
+  </ul>
+</nav>
+
+<header id="hero">
+  <div class="hero-copy">
+    <h1>Vibin and Trivin</h1>
+    <!-- EDIT: tagline -->
+    <p>Slow-roasted coffee in a room built for lingering. Old-world craft, made for today.</p>
+    <a class="btn" href="#menu">View the menu</a><a class="btn ghost" href="#visit">Book a table</a>
+  </div>
+</header>
+
+<section id="story">
+  <div class="wrap">
+    <div class="badge-panel" role="img" aria-label="A rotating badge that reads slow roasted, small batch, around a steaming coffee cup">
+      <span class="bean b1"></span><span class="bean b2"></span><span class="bean b3"></span><span class="bean b4"></span><span class="bean b5"></span>
+      <svg id="ring" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="circ" d="M200,200 m-160,0 a160,160 0 1,1 320,0 a160,160 0 1,1 -320,0"/></defs>
+        <circle cx="200" cy="200" r="192" fill="none" stroke="#b8924a" stroke-opacity=".4"/><circle cx="200" cy="200" r="122" fill="none" stroke="#b8924a" stroke-opacity=".4"/>
+        <text font-family="Cormorant Garamond,Georgia,serif" font-size="27" fill="#d1a95c"><textPath href="#circ" textLength="995" lengthAdjust="spacing">Slow roasted · Small batch · Poured with care · Since 2019 · </textPath></text></svg>
+      <svg class="cup" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#f3ead9" stroke-width="3" stroke-linecap="round"><path class="st" d="M80 70c-10-14 10-22 0-38"/><path class="st" style="animation-delay:.9s" d="M100 74c-10-14 10-22 0-40"/><path class="st" style="animation-delay:1.8s" d="M120 70c-10-14 10-22 0-38"/></g>
+        <ellipse cx="100" cy="168" rx="64" ry="10" fill="#b8924a"/><path d="M50 92h100v28c0 26-20 44-50 44s-50-18-50-44z" fill="#f3ead9"/><path d="M150 100c24-4 24 34-4 34" fill="none" stroke="#f3ead9" stroke-width="9"/><ellipse cx="100" cy="92" rx="50" ry="9" fill="#2a1408"/></svg>
+    </div>
+    <div>
+      <h2>Roasted the old way, served the new way</h2>
+      <!-- EDIT: your story -->
+      <p>We roast in small batches over a slow, steady flame, the way coffeehouses did generations ago. Every batch is tasted before it reaches your cup.</p>
+      <p>The room is modern and quiet, with warm wood and good light. Come for a morning espresso or stay through the afternoon.</p>
+      <div class="facts"><div><b>12</b>single origins</div><div><b>4 hrs</b>slow roast</div><div><b>7 am</b>first pour</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>Signature menu</h2>
+    <!-- EDIT: items and prices -->
+    <div class="cols">
+      <div>
+        <h3>Coffee and tea</h3>
+        <div class="item"><div><strong>Vibin Espresso</strong><i></i><em>₹150</em></div><p>Dark roast, double shot, thick crema.</p></div>
+        <div class="item"><div><strong>Trivin Latte</strong><i></i><em>₹220</em></div><p>Steamed milk, house espresso, a touch of jaggery.</p></div>
+        <div class="item"><div><strong>Filter Coffee</strong><i></i><em>₹120</em></div><p>Decoction brewed the traditional way, served in a steel tumbler.</p></div>
+        <div class="item"><div><strong>Masala Chai</strong><i></i><em>₹130</em></div><p>Slow-simmered with cardamom, ginger and clove.</p></div>
+        <div class="item"><div><strong>Seasonal Cold Brew</strong><i></i><em>₹240</em></div><p>Steeped for 18 hours with a rotating citrus.</p></div>
+      </div>
+      <div>
+        <h3>Bakes and bites</h3>
+        <div class="item"><div><strong>Butter Croissant</strong><i></i><em>₹160</em></div><p>Baked each morning, flaky and golden.</p></div>
+        <div class="item"><div><strong>Almond Cake</strong><i></i><em>₹200</em></div><p>Moist and lightly sweet, served with cream.</p></div>
+        <div class="item"><div><strong>Mushroom Toast</strong><i></i><em>₹280</em></div><p>Sourdough, garlic mushrooms, aged cheddar.</p></div>
+        <div class="item"><div><strong>Banana Walnut Loaf</strong><i></i><em>₹170</em></div><p>Warm slice with salted butter.</p></div>
+        <div class="item"><div><strong>Tiramisu Jar</strong><i></i><em>₹260</em></div><p>Espresso-soaked sponge, mascarpone, cocoa.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="craft" aria-label="How we make coffee">
+  <div class="pin">
+    <div class="steps">
+      <div class="step"><h3>Bean</h3><p>Single-origin beans, picked ripe and sorted by hand.</p></div>
+      <div class="step"><h3>Roast</h3><p>Small batches, slow heat, watched until the colour is right.</p></div>
+      <div class="step"><h3>Brew</h3><p>Ground to order and poured for you within seconds.</p></div>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Inside the café</h2>
+  <!-- EDIT: to use your own photos, replace each .art contents with <img src="photo.jpg" alt="..." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"> -->
+  <div class="track" id="track">
+    <div class="art" role="img" aria-label="Armchairs and lamps in the lounge" data-scene="0"><span class="cap">The lounge</span></div>
+    <div class="art" role="img" aria-label="High stools by the big window" data-scene="1"><span class="cap">The window bar</span></div>
+    <div class="art" role="img" aria-label="A table beside the garden window" data-scene="2"><span class="cap">Window table</span></div>
+  </div>
+</section>
+
+<section id="voices">
+  <h2 style="color:var(--espresso)">What guests say</h2>
+  <blockquote id="q" aria-live="polite"></blockquote>
+  <div class="dots" id="dots"></div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="info">
+      <h2>Find us</h2>
+      <!-- EDIT: replace phone, email, website and address -->
+      <div class="row"><small>Phone</small><a href="tel:+919876543210">+91 98765 43210</a></div>
+      <div class="row"><small>Email</small><a href="mailto:hello@vibinandtrivin.com">hello@vibinandtrivin.com</a></div>
+      <div class="row"><small>Website</small><a href="https://www.vibinandtrivin.com">www.vibinandtrivin.com</a></div>
+      <div class="row"><small>Address</small><span>12 Coffee Lane, Hyderabad</span></div>
+      <div class="row"><small>Hours</small><span>Mon to Fri 7:30 am to 10 pm<br>Sat and Sun 8 am to 11 pm</span></div>
+    </div>
+    <div class="book">
+      <h3>Reserve a table</h3>
+      <form id="res">
+        <div><label for="n">Name</label><input id="n" required></div>
+        <div><label for="e">Email</label><input id="e" type="email" required></div>
+        <div><label for="d">Date</label><input id="d" type="date" required></div>
+        <div><label for="g">Guests</label><select id="g"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
+        <button class="btn" type="submit">Book table</button>
+        <p id="ok" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><h3>Vibin and Trivin</h3><p>&copy; 2026 Vibin and Trivin Café</p></div>
+  <div><a href="tel:+919876543210">+91 98765 43210</a><a href="mailto:hello@vibinandtrivin.com">hello@vibinandtrivin.com</a><a href="https://www.vibinandtrivin.com">www.vibinandtrivin.com</a></div>
+  <div><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">X</a></div>
+  <form id="news" style="min-width:240px"><label for="nl">Newsletter</label><input id="nl" type="email" placeholder="you@email.com" required><button class="btn" type="submit">Subscribe</button><p id="nok" role="status"></p></form>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wide = () => innerWidth > 850;
+
+/* Interior photos: all three are from the same café (Pexels, photographer Ksenia Chernaya, free to use). EDIT: replace with your own café photos. */
+const px=(id,slug)=>`https://images.pexels.com/photos/${id}/${slug||'pexels-photo-'+id+'.jpeg'}?auto=compress&cs=tinysrgb&w=1000`;
+const PHOTOS=[
+ px(4450334),  // 0 bright lounge with armchairs and lamps
+ px(4450335),  // 1 bar stools by the big window
+ px(4450327)   // 2 table by the window
+];
+document.querySelectorAll('[data-scene]').forEach(el=>{
+  const img=new Image();img.src=PHOTOS[+el.dataset.scene];img.alt='';img.loading='lazy';img.decoding='async';
+  img.onerror=()=>img.remove();
+  el.insertAdjacentElement('afterbegin',img);
+});
+
+/* Smooth scroll */
+if(!reduce&&window.Lenis){
+  const lenis=new Lenis({lerp:.09});
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t)}}));
+}
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+const cur=document.getElementById('cur');
+addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+document.querySelectorAll('a,button,.art,.badge-panel').forEach(el=>{el.addEventListener('mouseenter',()=>cur.style.width=cur.style.height='36px');el.addEventListener('mouseleave',()=>cur.style.width=cur.style.height='14px')});
+
+/* 3D coffee cup: stays fixed, appears in hero and again in the craft section */
+(function(){
+  const canvas=document.getElementById('stage');
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.set(0,1.6,7);
+  scene.add(new THREE.AmbientLight(0xffe9c9,.6));
+  const key=new THREE.DirectionalLight(0xffd9a0,1.2);key.position.set(4,6,5);scene.add(key);
+  const rim=new THREE.PointLight(0xb8924a,1.5,20);rim.position.set(-4,2,-3);scene.add(rim);
+  const group=new THREE.Group();scene.add(group);
+  const cer=new THREE.MeshStandardMaterial({color:0xf3ead9,roughness:.35,metalness:.05});
+  const prof=[[0,0],[1.1,0],[1.25,.15],[1.45,1.6],[1.5,1.7],[1.4,1.7],[1.35,1.55],[1.2,.3],[0,.25]].map(p=>new THREE.Vector2(p[0],p[1]));
+  group.add(new THREE.Mesh(new THREE.LatheGeometry(prof,64),cer));
+  const cof=new THREE.Mesh(new THREE.CircleGeometry(1.36,64),new THREE.MeshStandardMaterial({color:0x2a1408,roughness:.2}));
+  cof.rotation.x=-Math.PI/2;cof.position.y=1.55;group.add(cof);
+  const h=new THREE.Mesh(new THREE.TorusGeometry(.5,.11,16,40,Math.PI*1.2),cer);h.position.set(1.4,.95,0);h.rotation.z=-Math.PI*.6;group.add(h);
+  const sau=new THREE.Mesh(new THREE.CylinderGeometry(2.3,1.9,.12,64),cer);sau.position.y=-.08;group.add(sau);
+  const beans=[],bg=new THREE.SphereGeometry(.16,16,12);bg.scale(1,.7,.7);
+  const bm=new THREE.MeshStandardMaterial({color:0x6a4029,roughness:.6});
+  for(let i=0;i<(wide()?30:14);i++){const b=new THREE.Mesh(bg,bm);b.userData={r:2.8+Math.random()*2,a:Math.random()*6.28,y:Math.random()*4-1,s:.1+Math.random()*.25};scene.add(b);beans.push(b)}
+  let mx=0,my=0,cp=0;
+  addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  function size(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+  size();addEventListener('resize',size);
+  const hero=document.getElementById('hero'),craft=document.getElementById('craft');
+  ScrollTrigger.create({trigger:craft,start:'top top',end:'bottom bottom',onUpdate:s=>cp=s.progress});
+  const clock=new THREE.Clock();
+  (function loop(){
+    const t=clock.getElapsedTime(),hr=hero.getBoundingClientRect(),cr=craft.getBoundingClientRect();
+    const inHero=hr.bottom>0,inCraft=cr.top<innerHeight*.6&&cr.bottom>innerHeight*.4;
+    canvas.style.opacity=(inHero||inCraft)?1:0;
+    const w=wide();
+    const tx=inCraft&&!inHero?(w?3:0):(w?2.4:0);
+    const ty=inCraft&&!inHero?(w?-.6:1.4):(w?-.8:-.2);
+    const ts=inCraft&&!inHero?(w?.85:.5):(w?1:.7);
+    group.position.x+=(tx-group.position.x)*.06;
+    group.position.y+=(ty-group.position.y)*.06;
+    group.scale.setScalar(group.scale.x+(ts-group.scale.x)*.06);
+    if(!reduce){
+      group.rotation.y=t*.35+scrollY*.004+cp*18+mx*.8;
+      group.rotation.x=.35+my*.3+(inCraft?Math.sin(cp*6.28)*.35:0);
+      beans.forEach(b=>{const d=b.userData;d.a+=d.s*.01;b.position.set(Math.cos(d.a)*d.r+group.position.x,d.y+group.position.y*.5+Math.sin(t+d.a)*.3,Math.sin(d.a)*d.r);b.rotation.x+=.01;b.rotation.y+=.015});
+    }else group.rotation.set(.35,.6,0);
+    renderer.render(scene,cam);requestAnimationFrame(loop);
+  })();
+})();
+
+/* Scroll animation */
+if(!reduce){
+  gsap.from('.hero-copy > *',{y:40,opacity:0,duration:1,stagger:.15,ease:'power3.out',delay:.2});
+  gsap.to('#ring',{rotation:360,ease:'none',transformOrigin:'50% 50%',scrollTrigger:{trigger:'#story',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.utils.toArray('.bean').forEach((b,i)=>gsap.to(b,{y:(i%2?-1:1)*60,ease:'none',scrollTrigger:{trigger:'#story',start:'top bottom',end:'bottom top',scrub:true}}));
+  gsap.from('.item',{y:30,opacity:0,duration:.7,stagger:.08,scrollTrigger:{trigger:'#menu .cols',start:'top 75%'}});
+  const steps=gsap.utils.toArray('.step');
+  const tl=gsap.timeline({scrollTrigger:{trigger:'#craft',start:'top top',end:'bottom bottom',scrub:true}});
+  steps.forEach((s,i)=>{tl.fromTo(s,{opacity:0,y:40},{opacity:1,y:0,duration:.5},i*1.5).to(s,{opacity:0,y:-40,duration:.5},i*1.5+1)});
+  tl.to('#prog',{width:'100%',ease:'none',duration:tl.duration()},0);
+  const tr=document.getElementById('track');
+  gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth+40),ease:'none',scrollTrigger:{trigger:'#gallery',start:'top top',end:()=>'+='+tr.scrollWidth,pin:true,scrub:true,invalidateOnRefresh:true}});
+}else{
+  document.querySelectorAll('.step').forEach(s=>s.style.cssText='position:static;opacity:1;margin-bottom:2rem');
+  document.getElementById('craft').style.height='auto';
+  document.getElementById('gallery').style.height='auto';
+  document.getElementById('track').style.cssText+=';overflow-x:auto;width:auto';
+}
+/* 3D tilt on interior images */
+document.querySelectorAll('.badge-panel,.track .art').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});
+  c.addEventListener('mouseleave',()=>c.style.transform='');
+});
+
+/* Testimonials (EDIT) */
+const quotes=[['The best flat white I have had in years, and the room is lovely.','Ananya R.'],['Felt like an old coffeehouse with better chairs. I stayed three hours.','Karthik M.'],['Their cardamom chai is the reason I come back every week.','Sana P.']];
+const q=document.getElementById('q'),dots=document.getElementById('dots');let qi=0;
+function show(i){qi=i;q.style.opacity=0;setTimeout(()=>{q.textContent='“'+quotes[i][0]+'”';const c=document.createElement('cite');c.textContent=quotes[i][1];q.append(c);q.style.opacity=1;[...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===i))},250)}
+quotes.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Review '+(i+1));b.onclick=()=>show(i);dots.append(b)});
+show(0);if(!reduce)setInterval(()=>show((qi+1)%quotes.length),6000);
+
+/* Forms (EDIT: connect to your backend) */
+document.getElementById('res').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks, '+document.getElementById('n').value+'. We will confirm your table by email.';e.target.reset()});
+document.getElementById('news').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nok').textContent='You are subscribed.';e.target.reset()});
+</script>
+</body>
+</html>
