@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weatherly - Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- STARTUP SCREEN -->
+    <div id="splashScreen">
+        <div class="splash-scene">
+            <div class="sun-glow"></div>
+            <div class="sun"></div>
+            <div class="cloud cloud-one"></div>
+            <div class="cloud cloud-two"></div>
+            <div class="cloud cloud-three"></div>
+        </div>
+
+        <div class="splash-content">
+            <h1>WEATHERLY</h1>
+            <p>Your world, your weather.</p>
+
+            <div class="loading-line" id="loadingLine">
+                <span></span>
+            </div>
+
+            <p id="connectionMessage">Connecting to weather services...</p>
+
+            <button id="retryButton" class="retry-button">
+                Try Again
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN APPLICATION -->
+    <main class="app-container">
+
+        <header class="topbar">
+            <div class="logo">
+                <span class="logo-icon">☀</span>
+                <span>Weatherly</span>
+            </div>
+
+            <div class="top-actions">
+                <button id="unitToggle">°C / °F</button>
+                <button id="locationButton">◎ My Location</button>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="small-heading">WEATHER DASHBOARD</p>
+                <h1>Discover your<br><span>perfect weather.</span></h1>
+                <p class="welcome-text">
+                    Stay connected with the weather around you.
+                </p>
+            </div>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search city..."
+                >
+                <button id="searchButton">Search</button>
+            </div>
+        </section>
+
+        <section class="weather-layout">
+
+            <!-- CURRENT WEATHER -->
+            <div class="weather-card main-weather">
+                <div class="card-heading">
+                    <div>
+                        <p class="small-heading">CURRENT WEATHER</p>
+                        <h2 id="cityName">Loading...</h2>
+                        <p id="dateText">Please wait...</p>
+                    </div>
+                    <span class="weather-symbol" id="weatherIcon">☀️</span>
+                </div>
+
+                <div class="temperature-area">
+                    <h1 id="temperature">--°</h1>
+                    <div>
+                        <h3 id="weatherDescription">Loading weather</h3>
+                        <p id="feelsLike">Feels like --°</p>
+                    </div>
+                </div>
+
+                <div class="weather-divider"></div>
+
+                <div class="weather-details">
+                    <div>
+                        <span>💧</span>
+                        <p>Humidity</p>
+                        <h3 id="humidity">--%</h3>
+                    </div>
+
+                    <div>
+                        <span>🌬️</span>
+                        <p>Wind Speed</p>
+                        <h3 id="windSpeed">-- km/h</h3>
+                    </div>
+
+                    <div>
+                        <span>🌡️</span>
+                        <p>Pressure</p>
+                        <h3 id="pressure">-- hPa</h3>
+                    </div>
+
+                    <div>
+                        <span>☀️</span>
+                        <p>UV Index</p>
+                        <h3 id="uvIndex">--</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUN INFORMATION -->
+            <div class="weather-card sun-card">
+                <p class="small-heading">SUN INFORMATION</p>
+                <h2>Daylight</h2>
+
+                <div class="sun-visual">
+                    <div class="sun-orbit">
+                        <div class="orbit-sun"></div>
+                    </div>
+                </div>
+
+                <div class="sun-times">
+                    <div>
+                        <span>🌅 Sunrise</span>
+                        <h3 id="sunrise">--:--</h3>
+                    </div>
+                    <div>
+                        <span>🌇 Sunset</span>
+                        <h3 id="sunset">--:--</h3>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- FORECAST -->
+        <section class="weather-card forecast-section">
+            <div class="section-heading">
+                <div>
+                    <p class="small-heading">UPCOMING WEATHER</p>
+                    <h2>7-Day Forecast</h2>
+                </div>
+                <span class="forecast-label">Next 7 Days</span>
+            </div>
+
+            <div class="forecast-grid" id="forecastGrid">
+                <p>Loading forecast...</p>
+            </div>
+        </section>
+
+        <!-- AIR QUALITY -->
+        <section class="weather-card air-card">
+            <div>
+                <p class="small-heading">ENVIRONMENT</p>
+                <h2>Air Quality Index</h2>
+                <p>Live air quality information for your location.</p>
+            </div>
+
+            <div class="air-result">
+                <h1 id="airValue">--</h1>
+                <span id="airStatus">Loading...</span>
+            </div>
+        </section>
+
+        <footer>
+            <p>Weatherly © 2026 | Powered by Open-Meteo</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
